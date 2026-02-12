@@ -1324,7 +1324,10 @@ static struct DeviceMapping *WiredTracker() {
 
 		mapping.isRF = false;
 		mapping.objectSubtype = SURVIVE_OBJECT_SUBTYPE_TRACKER;
+		mapping.buttonMap[0] = SURVIVE_BUTTON_TRIGGER;
+		mapping.buttonMap[2] = SURVIVE_BUTTON_GRIP;
 		mapping.buttonMap[13] = SURVIVE_BUTTON_SYSTEM;
+		mapping.buttonMap[18] = SURVIVE_BUTTON_TRACKPAD;
 	}
 	return &mapping;
 }
