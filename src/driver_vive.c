@@ -384,6 +384,8 @@ const char *survive_usb_interface_str(enum USB_IF_t iface) {
 }
 
 void survive_dump_buffer(SurviveContext *ctx, const uint8_t *data, size_t length) {
+	/* Hex dump output suppressed — too noisy in production.
+	   Uncomment to re-enable for low-level USB debugging.
 	int bytes_per_row = 32;
 	ctx->printfproc(ctx, "%.7f ", survive_run_time(ctx));
 	for (size_t i = 0; i < length; i += bytes_per_row) {
@@ -413,6 +415,7 @@ void survive_dump_buffer(SurviveContext *ctx, const uint8_t *data, size_t length
 
 		SURVIVE_INVOKE_HOOK(printf, ctx, "\n");
 	}
+	*/
 }
 
 struct SurviveUSBInfo {
