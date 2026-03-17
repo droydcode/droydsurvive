@@ -143,7 +143,8 @@ IF(WIN32)
 endif()
 
 IF(NOT WIN32)
-  LIST(APPEND PLUGINS driver_udp)
+  LIST(APPEND PLUGINS driver_udp driver_esp32_bridge)
+  set(driver_esp32_bridge_ADDITIONAL_LIBS driver_vive)
 ENDIF()
 
 IF(NOT USE_HIDAPI)
