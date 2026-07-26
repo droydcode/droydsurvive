@@ -225,12 +225,16 @@ static void handle_transfer(struct libusb_transfer *transfer) {
 	}
 
 	if (!iface->shutdown && transfer->status != LIBUSB_TRANSFER_COMPLETED) {
-		SV_WARN("%f %s Device disconnect: %d", survive_run_time(ctx), survive_colorize_codename(iface->assoc_obj),
-				transfer->status);
-		iface->error_count++;
-		if (iface->error_count++ < 10) {
-			if (libusb_submit_transfer(transfer)) {
-				goto shutdown;
+		SV_WARN("%f %s Device transfer error: %d (error_count %d)", survive_run_time(ctx),
+				survive_colorize_codename(iface->assoc_obj), transfer->status, iface->error_count);
+		// transient bus errors (LIBUSB_TRANSFER_ERROR from a hub hiccup etc.)
+		// are retried; only a sustained error burst disconnects. The previous
+		// code fell through to disconnect even after a SUCCESSFUL resubmit,
+		// tearing the device down with the transfer still in flight — which
+		// is what produced the usbi_mutex_lock assert / segfault on exit.
+		if (++iface->error_count < 10) {
+			if (libusb_submit_transfer(transfer) == 0) {
+				return;
 			}
 		}
 
